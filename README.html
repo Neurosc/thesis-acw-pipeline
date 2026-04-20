@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Meditation Project Pipeline</title>
+<style>
+  body {
+    font-family: 'Courier New', monospace;
+    background: #1a1a2e;
+    color: #e0e0e0;
+    padding: 40px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    color: #a8d8ea;
+    font-size: 1.3em;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    color: #888;
+    font-size: 0.85em;
+    margin-bottom: 40px;
+  }
+
+  .section-title {
+    color: #f7d08a;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    margin-top: 40px;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 4px;
+    position: relative;
+  }
+
+  .step-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 20px;
+    min-width: 48px;
+  }
+
+  .step-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1em;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+
+  .connector {
+    width: 2px;
+    height: 32px;
+    background: #444;
+    margin-top: 2px;
+  }
+
+  .step-content {
+    padding-top: 8px;
+    padding-bottom: 16px;
+  }
+
+  .step-name {
+    font-size: 1em;
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+
+  .step-file {
+    font-size: 0.78em;
+    color: #aaa;
+    margin-bottom: 6px;
+  }
+
+  .step-desc {
+    font-size: 0.82em;
+    color: #ccc;
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+
+  .tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 0.7em;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #2a2a4a;
+    color: #a8d8ea;
+    border: 1px solid #3a3a6a;
+  }
+
+  .tag.tool  { color: #f7d08a; border-color: #5a4a2a; background: #2a2a1a; }
+  .tag.input { color: #98d8a8; border-color: #2a5a3a; background: #1a2a1a; }
+  .tag.output{ color: #f0a8a8; border-color: #5a2a2a; background: #2a1a1a; }
+
+  /* Step colors */
+  .c1 { background: #2a3a5a; color: #a8d8ea; border: 2px solid #4a7aaa; }
+  .c2 { background: #2a4a3a; color: #98d8a8; border: 2px solid #4a8a6a; }
+  .c3 { background: #4a3a2a; color: #f0c898; border: 2px solid #8a6a4a; }
+  .c4 { background: #4a2a4a; color: #d8a8d8; border: 2px solid #8a4a8a; }
+  .c5 { background: #3a2a4a; color: #c8b8e8; border: 2px solid #6a5a8a; }
+
+  .arrow {
+    text-align: center;
+    color: #555;
+    font-size: 1.2em;
+    margin: 8px 0 8px 34px;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid #333;
+    margin: 40px 0;
+  }
+
+  .note {
+    font-size: 0.78em;
+    color: #888;
+    margin-top: 40px;
+    line-height: 1.6;
+    border-left: 2px solid #444;
+    padding-left: 12px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Meditation Project — Volumetric Pipeline</h1>
+<div class="subtitle">Intrinsic Neural Timescales in Meditation · Northoff Lab · 2026</div>
+
+<div class="section-title">▸ Preprocessing</div>
+
+<div class="step">
+  <div class="step-left">
+    <div class="step-num c1">01</div>
+    <div class="connector"></div>
+  </div>
+  <div class="step-content">
+    <div class="step-name">Normalize to MNI</div>
+    <div class="step-file">01_normalize_to_mni.sh</div>
+    <div class="step-desc">Deobliques and warps all subjects' BOLD data to MNI space using subject-specific transformation matrices.</div>
+    <div class="tags">
+      <span class="tag tool">AFNI</span>
+      <span class="tag input">in: raw BOLD</span>
+      <span class="tag output">out: *_space-MNI.nii.gz</span>
+    </div>
+  </div>
+</div>
+
+<div class="section-title">▸ Atlas Creation</div>
+
+<div class="step">
+  <div class="step-left">
+    <div class="step-num c2">02</div>
+    <div class="connector"></div>
+  </div>
+  <div class="step-content">
+    <div class="step-name">Create Self Atlas</div>
+    <div class="step-file">02_create_self_atlas.sh</div>
+    <div class="step-desc">Places 37 spherical ROIs (4mm radius) from Qin et al. (2020) on the MNI template. Three layers: Interoception, Exteroception, Cognition.</div>
+    <div class="tags">
+      <span class="tag tool">AFNI</span>
+      <span class="tag input">in: MNI 1mm + 3mm templates</span>
+      <span class="tag output">out: self_atlas_3mm.nii.gz</span>
+    </div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-left">
+    <div class="step-num c3">03</div>
+    <div class="connector"></div>
+  </div>
+  <div class="step-content">
+    <div class="step-name">Create Nonself Atlas</div>
+    <div class="step-file">03_create_nonself_atlas.sh</div>
+    <div class="step-desc">Places 327 Glasser parcels as spherical ROIs on the MNI template. These are all regions not included in the self set.</div>
+    <div class="tags">
+      <span class="tag tool">AFNI</span>
+      <span class="tag input">in: glasser_coordinates_nonself_327.txt</span>
+      <span class="tag output">out: glasser_nonself_atlas_4mm.nii.gz</span>
+    </div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-left">
+    <div class="step-num c4">04</div>
+    <div class="connector"></div>
+  </div>
+  <div class="step-content">
+    <div class="step-name">Check Spatial Overlap</div>
+    <div class="step-file">04_check_nonself_overlap.py</div>
+    <div class="step-desc">Checks every nonself sphere for spatial overlap with the self atlas. Removes overlapping regions and saves a clean coordinate list.</div>
+    <div class="tags">
+      <span class="tag tool">Python</span>
+      <span class="tag input">in: self_atlas_3mm.nii.gz</span>
+      <span class="tag output">out: glasser_coordinates_nonself_clean.txt</span>
+    </div>
+  </div>
+</div>
+
+<div class="section-title">▸ Analysis</div>
+
+<div class="step">
+  <div class="step-left">
+    <div class="step-num c5">05</div>
+  </div>
+  <div class="step-content">
+    <div class="step-name">Extract Timeseries</div>
+    <div class="step-file">05_extract_timeseries.ipynb</div>
+    <div class="step-desc">Applies the self and nonself atlases to each subject's normalized BOLD data. Extracts the mean timeseries per ROI per subject.</div>
+    <div class="tags">
+      <span class="tag tool">Python</span>
+      <span class="tag input">in: *_space-MNI.nii.gz + atlases</span>
+      <span class="tag output">out: timeseries/self/ + timeseries/nonself/</span>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<div class="note">
+  <strong>utilities/</strong> extract_atlas_coordinates.ipynb — extracts MNI coordinates from any atlas NIfTI file<br>
+  <strong>archive/</strong> — obsolete scripts, kept for reference only<br>
+  <strong>surface_analysis/</strong> — surface-based CIFTI pipeline, separate from volumetric (coming soon)
+</div>
+
+</body>
+</html>
