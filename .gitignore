@@ -1,0 +1,10 @@
+__pycache__/
+*.nii
+*.nii.gz
+*.gii
+*.cifti
+*.dtseries.nii
+*.func.gii
+*.mat
+*.h5
+.DS_Store
